@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>You’re In — Download The Calm Walk Reset</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="shortcut icon" type="image/png" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-dusk: #121110;
+      --bg-surface: rgba(28, 26, 24, 0.72);
+      --border: rgba(245, 232, 212, 0.12);
+      --border-strong: rgba(232, 168, 92, 0.4);
+      --text-main: #f7f1e8;
+      --text-muted: #b8aea0;
+      --amber: #e8a85c;
+      --amber-bright: #f5be78;
+      --amber-deep: #b9752b;
+      --sage: #7fb08c;
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-dusk);
+      color: var(--text-main);
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(232, 168, 92, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(127, 176, 140, 0.1), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(45, 36, 28, 0.55), transparent 70%);
+    }
+
+    #fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .paw-particle {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: pawBurst var(--dur, 1.2s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pawBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.4) rotate(var(--rot-start, 0deg));
+      }
+      70% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(var(--sc, 1.1)) rotate(var(--rot-end, 45deg));
+      }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--amber);
+      color: #161310;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(232, 168, 92, 0.8);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: rgba(127, 176, 140, 0.12);
+      border: 1px solid rgba(127, 176, 140, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 5vw, 48px);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(600px circle at 50% -10%, rgba(232, 168, 92, 0.12), transparent 50%);
+    }
+
+    .dog-stage {
+      position: relative;
+      width: 190px;
+      height: 155px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .dog-glow {
+      position: absolute;
+      bottom: 8px;
+      width: 132px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 168, 92, 0.35), transparent 70%);
+      filter: blur(6px);
+      animation: shadowBreathe 2.6s ease-in-out infinite;
+    }
+
+    .dog-svg {
+      width: 175px;
+      height: 150px;
+      position: relative;
+      z-index: 2;
+      overflow: visible;
+      transform-origin: center bottom;
+      animation: happyBob 2.6s ease-in-out infinite;
+    }
+
+    .dog-stage.excited .dog-svg {
+      animation: happyJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+    }
+    .dog-stage.excited .dog-tail {
+      animation-duration: 0.18s !important;
+    }
+    .dog-stage.excited .dog-ear-l,
+    .dog-stage.excited .dog-ear-r {
+      animation-duration: 0.25s !important;
+    }
+
+    .dog-tail {
+      transform-origin: 54px 96px;
+      animation: tailWag 0.55s ease-in-out infinite alternate;
+    }
+
+    .dog-ear-l {
+      transform-origin: 76px 56px;
+      animation: earFlopL 2.6s ease-in-out infinite;
+    }
+
+    .dog-ear-r {
+      transform-origin: 118px 56px;
+      animation: earFlopR 2.6s ease-in-out infinite;
+    }
+
+    .dog-tongue {
+      transform-origin: 97px 81px;
+      animation: tonguePant 0.45s ease-in-out infinite alternate;
+    }
+
+    .dog-eye {
+      transform-origin: center;
+      animation: eyeBlink 4.2s ease-in-out infinite;
+    }
+
+    @keyframes happyBob {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-6px) scaleY(1.015); }
+    }
+
+    @keyframes happyJump {
+      0% { transform: translateY(0) scale(1, 1); }
+      25% { transform: translateY(4px) scale(1.06, 0.92); }
+      55% { transform: translateY(-22px) scale(0.96, 1.06); }
+      85% { transform: translateY(2px) scale(1.03, 0.97); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    @keyframes shadowBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(0.88); opacity: 0.5; }
+    }
+
+    @keyframes tailWag {
+      0% { transform: rotate(-18deg); }
+      100% { transform: rotate(28deg); }
+    }
+
+    @keyframes earFlopL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+
+    @keyframes earFlopR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes tonguePant {
+      0% { transform: scaleY(0.88); }
+      100% { transform: scaleY(1.12); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2rem, 4.8vw, 3.05rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: clamp(0.98rem, 2vw, 1.08rem);
+      line-height: 1.6;
+      max-width: 52ch;
+      margin: 0 auto 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .download-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px 30px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--amber-bright) 0%, var(--amber) 55%, var(--amber-deep) 100%);
+      color: #17130e;
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow:
+        0 14px 36px rgba(232, 168, 92, 0.38),
+        0 0 0 0 rgba(232, 168, 92, 0.55),
+        inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+      animation: btnGlowPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes btnGlowPulse {
+      0%, 100% {
+        box-shadow:
+          0 14px 36px rgba(232, 168, 92, 0.36),
+          0 0 0 0 rgba(232, 168, 92, 0.45),
+          inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 18px 44px rgba(232, 168, 92, 0.5),
+          0 0 0 12px rgba(232, 168, 92, 0),
+          inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      }
+    }
+
+    .download-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent,
+        rgba(255, 255, 255, 0.42),
+        transparent
+      );
+      transform: skewX(-18deg);
+      animation: sheenSweep 3.8s ease-in-out infinite;
+    }
+
+    @keyframes sheenSweep {
+      0%, 55% { left: -80%; }
+      100% { left: 135%; }
+    }
+
+    .download-btn:hover {
+      transform: translateY(-4px) scale(1.025);
+    }
+
+    .download-btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .download-btn:focus-visible {
+      outline: 3px solid var(--amber-bright);
+      outline-offset: 4px;
+    }
+
+    .btn-paw-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      animation: pawWiggle 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pawWiggle {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .btn-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .download-tip {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      max-width: 54ch;
+      line-height: 1.5;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-box {
+      background: rgba(255, 248, 236, 0.035);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: var(--amber);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .step-box h2 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .step-box p {
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 0 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    @media (max-width: 620px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .download-btn {
+        padding: 18px 22px;
+        font-size: 1.04rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to download</a>
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <main id="main-content" class="wrap">
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        The Calm Walk Reset
+      </a>
+      <span class="status-pill">Order Confirmed</span>
+    </header>
+
+    <section class="card" aria-labelledby="success-heading">
+      <div class="dog-stage" id="dogStage" aria-hidden="true">
+        <div class="dog-glow"></div>
+        <svg class="dog-svg" viewBox="0 0 180 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="dog-tail">
+            <path d="M55 96 C 34 86, 26 68, 34 56 C 40 48, 52 58, 50 74" stroke="#e8a85c" stroke-width="11" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="90" cy="108" rx="40" ry="30" fill="#d99446"/>
+          <ellipse cx="94" cy="112" rx="22" ry="20" fill="#f6e6cd"/>
+          <ellipse cx="64" cy="136" rx="12" ry="7" fill="#b9752b"/>
+          <ellipse cx="118" cy="136" rx="12" ry="7" fill="#b9752b"/>
+          <rect x="74" y="122" width="14" height="19" rx="7" fill="#e8a85c"/>
+          <rect x="100" y="122" width="14" height="19" rx="7" fill="#e8a85c"/>
+          <ellipse cx="81" cy="139" rx="9" ry="5.5" fill="#f6e6cd"/>
+          <ellipse cx="107" cy="139" rx="9" ry="5.5" fill="#f6e6cd"/>
+          <path d="M68 84 Q96 95 122 83" stroke="#7fb08c" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="96" cy="94" r="6" fill="#f5be78" stroke="#17130e" stroke-width="1.5"/>
+          <g class="dog-ear-l">
+            <path d="M74 48 C 52 46, 46 72, 58 84 C 66 90, 74 74, 76 58 Z" fill="#a86420"/>
+          </g>
+          <g class="dog-ear-r">
+            <path d="M118 48 C 140 46, 146 72, 134 84 C 126 90, 118 74, 116 58 Z" fill="#a86420"/>
+          </g>
+          <ellipse cx="96" cy="60" rx="33" ry="29" fill="#e8a85c"/>
+          <ellipse cx="96" cy="72" rx="18" ry="13" fill="#f6e6cd"/>
+          <g class="dog-eye">
+            <circle cx="83" cy="55" r="4.3" fill="#17130e"/>
+            <circle cx="84.5" cy="53.6" r="1.4" fill="#fff"/>
+          </g>
+          <g class="dog-eye">
+            <circle cx="109" cy="55" r="4.3" fill="#17130e"/>
+            <circle cx="110.5" cy="53.6" r="1.4" fill="#fff"/>
+          </g>
+          <path d="M90 67 C 90 64, 102 64, 102 67 C 102 71, 96 73, 96 73 C 96 73, 90 71, 90 67 Z" fill="#231c16"/>
+          <path d="M88 76 Q96 82 104 76" stroke="#231c16" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <g class="dog-tongue">
+            <path d="M93 78 L93 84 C 93 88, 100 88, 100 84 L100 78 Z" fill="#e47a6c"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 id="success-heading">Good news—your <em>calm walks</em> start now.</h1>
+      <p class="subtitle">
+        Thank you for grabbing <strong>The Calm Walk Reset</strong>. Your 16-page illustrated guide and 14-day tracker are ready to open in a new tab or save from your viewer.
+      </p>
+
+      <div class="cta-wrap">
+        <a
+          id="downloadBtn"
+          class="download-btn"
+          href="The%20Calm%20Walk%20Reset.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="btn-paw-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="7" cy="9" r="2.2"/>
+            <circle cx="12" cy="6.2" r="2.2"/>
+            <circle cx="17" cy="9" r="2.2"/>
+            <path d="M12 11.2c-3.1 0-5.7 2.4-5.7 5.2 0 1.9 1.4 3.1 3.1 3.1 1 0 1.8-.5 2.6-.5s1.6.5 2.6.5c1.7 0 3.1-1.2 3.1-3.1 0-2.8-2.6-5.2-5.7-5.2z"/>
+          </svg>
+          <span id="btnLabel">Download PDF</span>
+        </a>
+
+        <div class="btn-meta">
+          <span>The Calm Walk Reset.pdf</span>
+          <span aria-hidden="true">•</span>
+          <span>16 Pages</span>
+          <span aria-hidden="true">•</span>
+          <span>Opens in new tab</span>
+        </div>
+
+        <p class="download-tip">
+          Press the <strong>Download PDF</strong> button above if you want the PDF to download into your device (if your browser previews it in the new tab, use its Save or Share button to keep a copy).
+        </p>
+      </div>
+
+      <div class="steps-grid" aria-label="Quick start steps">
+        <article class="step-box">
+          <span class="step-num">01 · Save it</span>
+          <h2>Keep it offline</h2>
+          <p>Save the PDF to your phone’s Files or Books app so you can glance at it before walks.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num">02 · Skim first</span>
+          <h2>Read pages 1–3 tonight</h2>
+          <p>Lock in the 30-second pre-walk rules and calm U-turn cue before Day 1 begins.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num">03 · Track wins</span>
+          <h2>Print or tap the tracker</h2>
+          <p>Celebrate small quiet moments across all 14 days—zero shame, steady progress.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer-links">
+      <span>Bookmark this page if you want to re-open later.</span>
+      <a href="index.html">← Back to main site</a>
+    </footer>
+  </main>
+
+  <script>
+    const downloadBtn = document.getElementById("downloadBtn");
+    const dogStage = document.getElementById("dogStage");
+    const fxLayer = document.getElementById("fx-layer");
+
+    const PAW_SVG = (color) => `
+      <svg viewBox="0 0 24 24" fill="${color}" width="22" height="22">
+        <circle cx="7" cy="9" r="2.2"/>
+        <circle cx="12" cy="6.2" r="2.2"/>
+        <circle cx="17" cy="9" r="2.2"/>
+        <path d="M12 11.2c-3.1 0-5.7 2.4-5.7 5.2 0 1.9 1.4 3.1 3.1 3.1 1 0 1.8-.5 2.6-.5s1.6.5 2.6.5c1.7 0 3.1-1.2 3.1-3.1 0-2.8-2.6-5.2-5.7-5.2z"/>
+      </svg>
+    `;
+
+    function burstPaws(originEl, count = 18) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const rect = originEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const colors = ["#e8a85c", "#f5be78", "#7fb08c", "#f6e6cd"];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "paw-particle";
+        el.innerHTML = PAW_SVG(colors[i % colors.length]);
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 110 + Math.random() * 170;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 60;
+
+        el.style.left = `${cx - 11}px`;
+        el.style.top = `${cy - 11}px`;
+        el.style.setProperty("--tx", `${tx}px`);
+        el.style.setProperty("--ty", `${ty}px`);
+        el.style.setProperty("--sc", (0.7 + Math.random() * 0.85).toFixed(2));
+        el.style.setProperty("--dur", `${(0.85 + Math.random() * 0.55).toFixed(2)}s`);
+        el.style.setProperty("--rot-start", `${Math.floor(Math.random() * 40 - 20)}deg`);
+        el.style.setProperty("--rot-end", `${Math.floor(Math.random() * 160 - 80)}deg`);
+
+        fxLayer.appendChild(el);
+        el.addEventListener("animationend", () => el.remove());
+      }
+    }
+
+    function exciteDog() {
+      dogStage.classList.remove("excited");
+      void dogStage.offsetWidth;
+      dogStage.classList.add("excited");
+    }
+
+    downloadBtn.addEventListener("mouseenter", () => {
+      dogStage.classList.add("excited");
+    });
+
+    downloadBtn.addEventListener("mouseleave", () => {
+      dogStage.classList.remove("excited");
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      exciteDog();
+      burstPaws(downloadBtn, 22);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        exciteDog();
+        burstPaws(dogStage, 10);
+      }, 350);
+    });
+  </script>
+</body>
+</html>
